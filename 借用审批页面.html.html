@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能管理系统 - 借用审批页面</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #2E8B57;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #fff !important;
+        }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        /* 页面标题区 */
+        .page-header {
+            margin: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-header h1 {
+            color: #2E8B57;
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .btn-custom {
+            background-color: #2E8B57;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #1E6E40;
+            color: #fff;
+        }
+        /* 选项卡样式 */
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        .nav-tabs {
+            border-bottom: 1px solid #dee2e6;
+        }
+        .nav-tabs .nav-item .nav-link {
+            color: #666;
+            border: none;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding: 10px 20px;
+            margin-right: 5px;
+        }
+        .nav-tabs .nav-item .nav-link:hover {
+            color: #2E8B57;
+            background-color: #f0f9f4;
+        }
+        .nav-tabs .nav-item .nav-link.active {
+            color: #2E8B57;
+            background-color: #fff;
+            border-bottom: 2px solid #2E8B57;
+            font-weight: 500;
+        }
+        .tab-content {
+            background-color: #fff;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+        /* 卡片通用样式 */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            background-color: #f9fafb;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 12px 20px;
+            font-weight: 500;
+            color: #2E8B57;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-header i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        /* 表格样式 */
+        .approval-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .approval-table th, .approval-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .approval-table th {
+            background-color: #f9fafb;
+            color: #2E8B57;
+            font-weight: 500;
+        }
+        .approval-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status-overdue {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .operate-btn {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+        /* 申请表单样式 */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-col {
+            flex: 1;
+        }
+        /* 进度追踪样式 */
+        .progress-track {
+            margin: 15px 0;
+        }
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .step-icon.active {
+            background-color: #2E8B57;
+            color: #fff;
+        }
+        .step-icon.completed {
+            background-color: #28a745;
+            color: #fff;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        .step-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        /* 逾期提醒样式 */
+        .overdue-alert {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .overdue-alert i {
+            color: #f59e0b;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .overdue-alert p {
+            margin: 0;
+            color: #92400e;
+            font-size: 0.95rem;
+        }
+        /* 页脚样式 */
+        footer {
+            background-color: #1D2129;
+            color: #86909C;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-links {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .footer-links a {
+            color: #86909C;
+            margin: 0 12px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏：调整为指定跳转页面 -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">智能管理系统</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="物品管理页面.html">物品管理</a></li>
+                <li class="nav-item"><a class="nav-link" href="设备监控页面.html">设备监控</a></li>
+                <li class="nav-item"><a class="nav-link active" href="借用审批页面.html">借用审批</a></li>
+                <li class="nav-item"><a class="nav-link" href="库存预警页面.html">库存预警</a></li>
+                <li class="nav-item"><a class="nav-link" href="数据统计页面.html">数据统计</a></li>
+                <li class="nav-item"><a class="nav-link" href="帮助中心.html">帮助中心</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 主要内容：借用审批核心功能 -->
+<main class="container py-5">
+    <!-- 页面标题 + 申请按钮 -->
+    <div class="page-header">
+        <h1>借用审批</h1>
+        <button type="button" class="btn btn-custom" data-toggle="modal" data-target="#applyModal">
+            <i class="fas fa-plus"></i> 提交借用申请
+        </button>
+    </div>
+
+    <!-- 选项卡：待审批/我的申请/借用记录 -->
+    <div class="tab-container">
+        <ul class="nav nav-tabs" id="approvalTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pending-tab" data-toggle="tab" data-target="#pending" type="button" role="tab" aria-controls="pending" aria-selected="true">
+                    <i class="fas fa-clock"></i> 待审批（3）
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="my-apply-tab" data-toggle="tab" data-target="#my-apply" type="button" role="tab" aria-controls="my-apply" aria-selected="false">
+                    <i class="fas fa-file-alt"></i> 我的申请
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="record-tab" data-toggle="tab" data-target="#record" type="button" role="tab" aria-controls="record" aria-selected="false">
+                    <i class="fas fa-history"></i> 借用记录
+                </button>
+            </li>
+        </ul>
+        <div class="tab-content" id="approvalTabsContent">
+            <!-- 待审批列表 -->
+            <div class="tab-pane fade show active" id="pending" role="tabpanel" aria-labelledby="pending-tab">
+                <table class="approval-table mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">申请编号</th>
+                            <th style="width: 15%;">申请人</th>
+                            <th style="width: 20%;">借用物品/设备</th>
+                            <th style="width: 18%;">借用时间</th>
+                            <th style="width: 10%;">状态</th>
+                            <th style="width: 25%;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>APPLY20240501</td>
+                            <td>张三（技术部）</td>
+                            <td>笔记本电脑（GOODS2024001）</td>
+                            <td>2024-05-21 至 2024-05-25</td>
+                            <td><span class="approval-status status-pending">待审批</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success operate-btn" data-toggle="modal" data-target="#approveModal">通过</button>
+                                <button class="btn btn-sm btn-danger operate-btn" data-toggle="modal" data-target="#rejectModal">驳回</button>
+                                <button class="btn btn-sm btn-outline-secondary operate-btn">查看详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APPLY20240502</td>
+                            <td>李四（行政部）</td>
+                            <td>投影仪（DEV2024015）</td>
+                            <td>2024-05-20 至 2024-05-20</td>
+                            <td><span class="approval-status status-pending">待审批</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success operate-btn" data-toggle="modal" data-target="#approveModal">通过</button>
+                                <button class="btn btn-sm btn-danger operate-btn" data-toggle="modal" data-target="#rejectModal">驳回</button>
+                                <button class="btn btn-sm btn-outline-secondary operate-btn">查看详情</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APPLY20240503</td>
+                            <td>王五（财务部）</td>
+                            <td>激光打印机（DEV2024008）</td>
+                            <td>2024-05-22 至 2024-05-26</td>
+                            <td><span class="approval-status status-pending">待审批</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success operate-btn" data-toggle="modal" data-target="#approveModal">通过</button>
+                                <button class="btn btn-sm btn-danger operate-btn" data-toggle="modal" data-target="#rejectModal">驳回</button>
+                                <button class="btn btn-sm btn-outline-secondary operate-btn">查看详情</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 我的申请 -->
+            <div class="tab-pane fade" id="my-apply" role="tabpanel" aria-labelledby="my-apply-tab">
+                <!-- 逾期提醒 -->
+                <div class="overdue-alert">
+                    <i class

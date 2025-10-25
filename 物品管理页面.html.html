@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能管理系统 - 物品管理页面</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #2E8B57;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #fff !important;
+        }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        /* 页面标题区 */
+        .page-header {
+            margin: 30px 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-header h1 {
+            color: #2E8B57;
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .btn-custom {
+            background-color: #2E8B57;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #1E6E40;
+            color: #fff;
+        }
+        .btn-outline-custom {
+            border: 1px solid #2E8B57;
+            color: #2E8B57;
+            background-color: transparent;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+        .btn-outline-custom:hover {
+            background-color: #e6f4ea;
+            color: #1E6E40;
+        }
+        /* 搜索筛选区 */
+        .search-filter {
+            background-color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        .filter-item {
+            min-width: 150px;
+        }
+        .filter-item select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #333;
+            background-color: #fff;
+        }
+        .filter-btn {
+            display: flex;
+            gap: 10px;
+        }
+        /* 物品列表区 */
+        .goods-table {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        .table thead {
+            background-color: #f9fafb;
+            color: #2E8B57;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .table th {
+            padding: 12px 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .table td {
+            padding: 12px 15px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .status-tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-inuse {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-idle {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-repair {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .operate-btn {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+        /* 分页区 */
+        .pagination-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 15px 0;
+        }
+        .pagination .page-link {
+            color: #2E8B57;
+            border: 1px solid #eee;
+            margin: 0 5px;
+        }
+        .pagination .page-link:hover {
+            background-color: #e6f4ea;
+            color: #1E6E40;
+            border-color: #e6f4ea;
+        }
+        .pagination .page-item.active .page-link {
+            background-color: #2E8B57;
+            border-color: #2E8B57;
+            color: #fff;
+        }
+        /* 模态框样式（新增/编辑物品） */
+        .modal-header {
+            background-color: #f9fafb;
+            border-bottom: 1px solid #f0f0f0;
+            color: #2E8B57;
+        }
+        .modal-body {
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .upload-box {
+            border: 1px dashed #eee;
+            padding: 30px;
+            text-align: center;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .upload-box:hover {
+            border-color: #2E8B57;
+            background-color: #f9fafb;
+        }
+        .upload-box i {
+            font-size: 2rem;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .upload-box p {
+            color: #666;
+            margin: 0;
+        }
+        .modal-footer {
+            border-top: 1px solid #f0f0f0;
+            padding: 15px 20px;
+        }
+        /* 页脚样式 */
+        footer {
+            background-color: #1D2129;
+            color: #86909C;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-links {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .footer-links a {
+            color: #86909C;
+            margin: 0 12px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏：调整为指定跳转页面 -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">智能管理系统</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="物品管理页面.html">物品管理</a></li>
+                <li class="nav-item"><a class="nav-link" href="设备监控页面.html">设备监控</a></li>
+                <li class="nav-item"><a class="nav-link" href="借用审批页面.html">借用审批</a></li>
+                <li class="nav-item"><a class="nav-link" href="库存预警页面.html">库存预警</a></li>
+                <li class="nav-item"><a class="nav-link" href="数据统计页面.html">数据统计</a></li>
+                <li class="nav-item"><a class="nav-link" href="帮助中心.html">帮助中心</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 主要内容：物品管理核心功能 -->
+<main class="container py-5">
+    <!-- 页面标题 + 功能按钮 -->
+    <div class="page-header">
+        <h1>物品管理</h1>
+        <div class="button-group">
+            <button type="button" class="btn btn-custom" data-toggle="modal" data-target="#addGoodsModal">
+                <i class="fas fa-plus"></i> 新增物品
+            </button>
+            <button type="button" class="btn btn-outline-custom">
+                <i class="fas fa-file-import"></i> 批量导入
+            </button>
+            <button type="button" class="btn btn-outline-custom">
+                <i class="fas fa-file-export"></i> 批量导出
+            </button>
+        </div>
+    </div>
+
+    <!-- 搜索筛选区 -->
+    <div class="search-filter">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="输入物品名称/编号/规格关键词搜索">
+        </div>
+        <div class="filter-item">
+            <select name="goodsType">
+                <option value="">全部物品类型</option>
+                <option value="office">办公设备</option>
+                <option value="tool">工具器材</option>
+                <option value="consumable">耗材用品</option>
+                <option value="other">其他物品</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <select name="goodsStatus">
+                <option value="">全部状态</option>
+                <option value="inuse">在用</option>
+                <option value="idle">闲置</option>
+                <option value="repair">维修中</option>
+            </select>
+        </div>
+        <div class="filter-item">
+            <select name="department">
+                <option value="">全部所属部门</option>
+                <option value="tech">技术部</option>
+                <option value="admin">行政部</option>
+                <option value="finance">财务部</option>
+                <option value="sales">销售部</option>
+            </select>
+        </div>
+        <div class="filter-btn">
+            <button class="btn btn-custom">筛选</button>
+            <button class="btn btn-outline-custom">重置</button>
+        </div>
+    </div>
+
+    <!-- 物品列表区 -->
+    <div class="goods-table">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">#</th>
+                    <th style="width: 8%;">物品编号</th>
+                    <th style="width: 15%;">物品名称</th>
+                    <th style="width: 10%;">类型</th>
+                    <th style="width: 10%;">规格</th>
+                    <th style="width: 10%;">所属部门</th>
+                    <th style="width: 8%;">状态</th>
+                    <th style="width: 12%;">购置日期</th>
+                    <th style="width: 12%;">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>GOODS2024001</td>
+                    <td>笔记本电脑</td>
+                    <td>办公设备</td>
+                    <td>联想小新Pro16</td>
+                    <td>技术部</td>
+                    <td><span class="status-tag status-inuse">在用</span></td>
+                    <td>2024-01-15</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary operate-btn" data-toggle="modal" data-target="#editGoodsModal">编辑</button>
+                        <button class="btn btn-sm btn-outline-success operate-btn">生成二维码</button>
+                        <button class="btn btn-sm btn-outline-danger operate-btn">标记报废</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>GOODS2024002</td>
+                    <td>激光打印机</td>
+                    <td>办公设备</td>
+                    <td>惠普M405dn</td>
+                    <td>行政部</td>
+                    <td><span class="status-tag status-repair">维修中</span></td>
+                    <td>2023-11-08</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary operate-btn" data-toggle="modal" data-target="#editGoodsModal">编辑</button>
+                        <button class="btn btn-sm btn-outline-success operate-btn">生成二维码</button>
+                        <button class="btn btn-sm btn-outline-danger operate-btn">标记报废</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>GOODS2024003</td>
+                    <td>万用表</td>
+                    <td>工具器材</td>
+                    <td>福禄克15B+</td>
+                    <td>技术部</td>
+                    <td><span class="status-tag status-idle">闲置</span></td>
+                    <td>2024-02-20

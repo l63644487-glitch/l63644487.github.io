@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能管理系统 - 帮助中心</title>
+    <link rel="stylesheet" href="https://demo-html-zip.oss-cn-hangzhou.aliyuncs.com/js/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif !important;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #2E8B57;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #fff !important;
+        }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 8px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        /* 页面标题区 */
+        .page-header {
+            margin: 30px 0 40px;
+            text-align: center;
+        }
+        .page-header h1 {
+            color: #2E8B57;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        /* 卡片通用样式 */
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .card-header {
+            background-color: #f9fafb;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 15px 20px;
+            font-weight: 500;
+            color: #2E8B57;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        .card-header i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        .card-body {
+            padding: 25px;
+        }
+        /* 使用教程样式 */
+        .tutorial-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tutorial-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+        }
+        .tutorial-item:last-child {
+            border-bottom: none;
+        }
+        .tutorial-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e6f4ea;
+            color: #2E8B57;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .tutorial-content h5 {
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        .tutorial-content p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .tutorial-link {
+            color: #2E8B57;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .tutorial-link:hover {
+            color: #1E6E40;
+            text-decoration: underline;
+        }
+        /* 常见问题样式 */
+        .accordion-button {
+            font-weight: 500;
+            color: #333;
+            padding: 15px 20px;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #2E8B57;
+            background-color: #f0f9f4;
+            box-shadow: none;
+        }
+        .accordion-body {
+            color: #666;
+            padding: 15px 20px 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        /* 联系客服样式 */
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .contact-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .contact-card:hover {
+            background-color: #e6f4ea;
+            transform: translateY(-3px);
+        }
+        .contact-icon {
+            font-size: 2rem;
+            color: #2E8B57;
+            margin-bottom: 15px;
+        }
+        .contact-card h5 {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .contact-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        .contact-card a {
+            color: #2E8B57;
+            text-decoration: none;
+        }
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        /* 页脚样式 */
+        footer {
+            background-color: #1D2129;
+            color: #86909C;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        .footer-links {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .footer-links a {
+            color: #86909C;
+            margin: 0 12px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏：调整为指定跳转页面 -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">智能管理系统</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="首页.html">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="物品管理页面.html">物品管理</a></li>
+                <li class="nav-item"><a class="nav-link" href="设备监控页面.html">设备监控</a></li>
+                <li class="nav-item"><a class="nav-link" href="借用审批页面.html">借用审批</a></li>
+                <li class="nav-item"><a class="nav-link" href="库存预警页面.html">库存预警</a></li>
+                <li class="nav-item"><a class="nav-link" href="数据统计页面.html">数据统计</a></li>
+                <li class="nav-item"><a class="nav-link active" href="帮助中心.html">帮助中心</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 主要内容：聚焦系统问题解决核心功能 -->
+<main class="container py-5">
+    <!-- 页面标题：匹配帮助中心定位 -->
+    <div class="page-header">
+        <h1>帮助中心</h1>
+        <p>通过教程、FAQ及人工支持，快速解决系统使用问题，掌握操作方法</p>
+    </div>
+
+    <div class="row">
+        <!-- 左侧：系统功能教程（匹配系统核心模块） -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-play-circle"></i>系统功能教程
+                </div>
+                <div class="card-body">
+                    <ul class="tutorial-list">
+                        <li class="tutorial-item">
+                            <div class="tutorial-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="tutorial-content">
+                                <h5>物品管理操作指南</h5>
+                                <p>教你新增/编辑物品、查看详情及报废归档流程</p>
+                                <a href="教程-物品管理.html" class="tutorial-link">查看教程 <i class="fas fa-angle-right"></i></a>
+                            </div>
+                        </li>
+                        <li class="tutorial-item">
+                            <div class="tutorial-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="tutorial-content">
+                                <h5>设备监控使用说明</h5>
+                                <p>如何查看设备状态、接收异常警报及远程控制</p>
+                                <a href="教程-设备监控.html" class="tutorial-link">查看教程 <i class="fas fa-angle-right"></i></a>
+                            </div>
+                        </li>
+                        <li class="tutorial-item">
+                            <div class="tutorial-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="tutorial-content">
+                                <h5>借用审批流程详解</h5>
+                                <p>提交申请、审批操作及追踪进度的具体步骤</p>
+                                <a href="教程-借用审批.html" class="tutorial-link">查看教程 <i class="fas fa-angle-right"></i></a>
+                            </div>
+                        </li>
+                        <li class="tutorial-item">
+                            <div class="tutorial-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="tutorial-content">
+                                <h5>库存预警与采购操作</h5>
+                                <p>识别预警物品、发起采购及跟踪到货进度方法</p>
+                                <a href="教程-库存预警.html" class="tutorial-link">查看教程 <i class="fas fa-angle-right"></i></a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 中间：高频FAQ解答（覆盖系统核心疑问） -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-question-circle"></i>常见问题解答
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- 问题1：物品管理权限 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                                    新增物品提示“权限不足”怎么办？
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    1. 确认账号已完成身份认证（区分普通用户/管理员）；<br>
+                                    2. 普通用户仅可查看，新增权限需联系系统管理员开通；<br>
+                                    3. 管理员联系方式：010-87654321（工作日8:30-18:00）。
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 问题2：设备监控异常 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                    设备监控显示“离线”但设备正常怎么办？
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    1. 检查设备网络连接是否正常，重启设备网络模块；<br>
+                                    2. 在“设备监控”页面点击“刷新状态”按钮同步最新数据；<br>
+                                    3. 若仍异常，联系设备维护专员（企业微信：dev_maintain）。
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 问题3：借用审批进度 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                    提交借用申请后，如何查看审批进度？
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    1. 登录系统后，进入“借用审批”页面；<br>
+                                    2. 切换至“我的申请”标签，查看对应申请的“审批状态”；<br>
+                                    3. 点击“查看详情”可查看当前审批人及预计完成时间。
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 问题4：库存预警处理 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                    收到库存预警提醒后，如何发起采购？
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    1. 进入“库存预警”页面，找到预警物品；<br>
+                                    2. 点击物品右侧“申请采购”按钮，填写采购数量及需求；<br>
+                                    3. 提交后可在“采购进度”模块查看审核及到货状态。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：分类型人工支持（匹配系统模块） -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-headset"></i>分类型人工支持
+                </div>
+                <div class="card-body">
+                    <p>遇到教程和FAQ未覆盖的问题，可联系对应模块负责人，获取针对性帮助：</p>
+                    
+                    <div class="contact-methods">
+                        <!-- 物品管理专员 -->
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <h5>物品管理专员</h5>
+                            <p>负责物品新增/编辑/报废问题</p>
+                            <p>电话：010-87654322</p>
+                            <p>服务时间：工作日 9:00-17:30</p>
+                        </div>
+                        <!-- 设备监控专员 -->
+                        <div
